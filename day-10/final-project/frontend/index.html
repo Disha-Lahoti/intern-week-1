@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Hygiene Risk Prediction System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div>
+      <h1>Smart Hygiene Risk Prediction System</h1>
+      <p class="subtitle">AI/ML-Powered Facility Inspection & Preventive Analytics</p>
+    </div>
+    <span id="apiStatus" class="badge badge-neutral">Checking API...</span>
+  </header>
+
+  <main class="container">
+    <section class="grid-two">
+      <div class="card">
+        <h2>Facility Inspection Input</h2>
+        <form id="predictionForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="facility_name">Facility Name</label>
+              <input type="text" id="facility_name" value="Central Cafe" required minlength="2" />
+            </div>
+            <div class="form-group">
+              <label for="facility_type">Facility Type</label>
+              <select id="facility_type" required>
+                <option value="Restaurant">Restaurant</option>
+                <option value="Hospital">Hospital</option>
+                <option value="School">School</option>
+                <option value="Office">Office</option>
+                <option value="Food_Factory">Food Factory</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="temperature_c">Temperature (°C)</label>
+              <input type="number" step="0.1" id="temperature_c" value="28.5" min="-5" max="55" required />
+            </div>
+            <div class="form-group">
+              <label for="humidity_pct">Humidity (%)</label>
+              <input type="number" step="0.1" id="humidity_pct" value="68" min="0" max="100" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="foot_traffic_daily">Daily Foot Traffic</label>
+              <input type="number" id="foot_traffic_daily" value="450" min="0" max="10000" required />
+            </div>
+            <div class="form-group">
+              <label for="days_since_last_deep_clean">Days Since Deep Clean</label>
+              <input type="number" id="days_since_last_deep_clean" value="12" min="0" max="365" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="waste_disposal_compliance_pct">Waste Compliance (%)</label>
+              <input type="number" step="0.1" id="waste_disposal_compliance_pct" value="76" min="0" max="100" required />
+            </div>
+            <div class="form-group">
+              <label for="handwash_station_ratio">Handwash Ratio (0.0–1.0)</label>
+              <input type="number" step="0.01" id="handwash_station_ratio" value="0.6" min="0" max="1" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pest_sightings_last_30d">Pest Sightings (30d)</label>
+              <input type="number" id="pest_sightings_last_30d" value="1" min="0" max="100" required />
+            </div>
+            <div class="form-group">
+              <label for="water_quality_tds_ppm">Water TDS (ppm)</label>
+              <input type="number" id="water_quality_tds_ppm" value="320" min="0" max="2000" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="staff_hygiene_training_pct">Staff Hygiene Training (%)</label>
+            <input type="number" step="0.1" id="staff_hygiene_training_pct" value="72" min="0" max="100" required />
+          </div>
+
+          <button type="submit" id="submitBtn">Predict Hygiene Risk</button>
+          <p id="errorMessage" class="error-text hidden"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Risk Assessment Result</h2>
+        <div id="resultPlaceholder" class="placeholder">
+          Submit facility parameters to view the ML risk classification, probability breakdown, and actionable recommendations.
+        </div>
+
+        <div id="resultPanel" class="hidden">
+          <div class="risk-banner">
+            <div>
+              <span class="label">Predicted Risk Level</span>
+              <h3 id="riskLevelText">-</h3>
+            </div>
+            <div class="confidence-box">
+              <span class="label">Confidence</span>
+              <strong id="confidenceText">-</strong>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="probabilityChart"></canvas>
+          </div>
+
+          <h3>Recommended Actions</h3>
+          <ul id="recommendationsList" class="rec-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Recent Inspection Logs (Database)</h2>
+        <button id="refreshHistoryBtn" class="btn-secondary">Refresh</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Facility</th>
+              <th>Type</th>
+              <th>Risk Level</th>
+              <th>Confidence</th>
+              <th>Days Since Clean</th>
+              <th>Pests (30d)</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

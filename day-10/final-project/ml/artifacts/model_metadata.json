@@ -1,0 +1,72 @@
+{
+  "best_model": "LogisticRegression",
+  "metrics": {
+    "LogisticRegression": {
+      "accuracy": 0.864,
+      "weighted_f1": 0.864
+    },
+    "RandomForest": {
+      "accuracy": 0.826,
+      "weighted_f1": 0.8231
+    },
+    "GradientBoosting": {
+      "accuracy": 0.852,
+      "weighted_f1": 0.8495
+    }
+  },
+  "features": [
+    "temperature_c",
+    "humidity_pct",
+    "foot_traffic_daily",
+    "days_since_last_deep_clean",
+    "waste_disposal_compliance_pct",
+    "handwash_station_ratio",
+    "pest_sightings_last_30d",
+    "water_quality_tds_ppm",
+    "staff_hygiene_training_pct",
+    "facility_type"
+  ],
+  "classes": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "feature_importance_mi": [
+    {
+      "feature": "days_since_last_deep_clean",
+      "mi_score": 0.29654666707791577
+    },
+    {
+      "feature": "pest_sightings_last_30d",
+      "mi_score": 0.04611426584186873
+    },
+    {
+      "feature": "handwash_station_ratio",
+      "mi_score": 0.028995391907994605
+    },
+    {
+      "feature": "temperature_c",
+      "mi_score": 0.02195542589424382
+    },
+    {
+      "feature": "water_quality_tds_ppm",
+      "mi_score": 0.018619518013271108
+    },
+    {
+      "feature": "humidity_pct",
+      "mi_score": 0.018097003131443357
+    },
+    {
+      "feature": "staff_hygiene_training_pct",
+      "mi_score": 0.014288410863827039
+    },
+    {
+      "feature": "foot_traffic_daily",
+      "mi_score": 0.013506275586216532
+    },
+    {
+      "feature": "waste_disposal_compliance_pct",
+      "mi_score": 0.011340037351916354
+    }
+  ]
+}
