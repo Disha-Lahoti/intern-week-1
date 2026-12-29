@@ -1,0 +1,23 @@
+# Node.js dependencies and generated files
+**/node_modules/
+**/.next/
+**/dist/
+**/build/
+**/npm-debug.log*
+
+# Laravel / PHP
+**/vendor/
+**/.env
+**/.env.*
+!**/.env.example
+**/storage/*.key
+**/bootstrap/cache/*.php
+
+# Local databases
+**/*.sqlite
+**/*.sqlite3
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+
+{
+  "name": "day-06-typescript-exercises",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "exercise": "tsx 01-basics.ts && tsx 02-arrays-objects.ts && tsx 03-interfaces-aliases.ts && tsx 04-functions.ts && tsx 05-classes.ts && tsx 06-generics.ts && tsx 07-type-narrowing.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
